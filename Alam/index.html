@@ -1,0 +1,128 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+  <title>Quotation form</title>
+  <script>
+    function showHide() {
+      var CatchEle = document.getElementById("getEl");
+      let eleShow = CatchEle;
+      if (eleShow.style.display === "none") {
+        eleShow.style.display = "block";
+      }
+      else {
+        alert("Please enter your details!");
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-size: 20px;
+    }
+
+    .QuatFrm div {
+      margin: 30px;
+    }
+
+    .QT select {
+      background-color: white;
+      color: black;
+      height: 30px;
+      font-weight: bold;
+    }
+
+    .QuatFrm div input {
+      border-radius: 0 rgba(0, 0, 0);
+    }
+
+    .SmtBtn input {
+      background-color: white;
+      color: black;
+      height: 40px;
+      border: 2px solid black;
+      border-radius: 4px;
+      font-weight: bold;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .SmtBtn input:hover {
+      background-color: gray;
+      opacity: 0.89;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="Container">
+    <form method="post" action="scrap.php" class="QuatFrm">
+      <div class="Quotation-Lt">
+        <h2>Quotation Letters</h2>
+      </div>
+
+      <div class="QT">
+        <label for="Select">Select Quotation Type: </label>
+        <select name="Quotations" onchange="showHide();">
+          <option value="" selected disabled>Type of Quotation</option>
+          <option value="SQ" name="ScQ">Scrap Quotation</option>
+          <option value="ShQ" name="ShiQ">Shifting Quotation</option>
+          <option value="DQ" name="Diq">Dismantling Quotation</option>
+        </select>
+      </div>
+
+      <div class="Qt-Input" id="getEl" style="display: none;">
+        <div class="ToInput">
+          <label for="To">
+            To:
+          </label>
+          <input type="text" name="to">
+        </div>
+
+        <div class="DateInput">
+          <label for="Date">
+            Date:
+          </label>
+          <input type="date" name="date" id="">
+        </div>
+
+        <div class="RcvrAddInput">
+          <label for="RcrAddress">
+            Receiver Address:
+          </label>
+          <input type="text" name="Radd" id="">
+        </div>
+
+        <div class="SubInput">
+          <label for="Sub">
+            Sub:
+          </label>
+          <input type="text" name="sub" id="">
+        </div>
+
+        <div class="MtrInput">
+          <label for="Mtr">
+            Materials:
+          </label>
+          <input type="text" name="matr">
+        </div>
+
+        <div class="AmtInput">
+          <label for="Amt">
+            Amount:
+          </label>
+          <input type="number" name="rS" id="">
+        </div>
+
+        <div class="SmtBtn">
+          <input type="submit" name="submit" value="Choose option">
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+</body>
+
+</html>
